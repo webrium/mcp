@@ -17,4 +17,4 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Bearer-token authorization via `withAuthorization()`, with `JwtTokenValidator` (Webrium `Jwt`), `CallbackTokenValidator` (API keys) and SDK scope policies.
 - stdio serving via `serveStdio()`.
 - `Inspector` to list and call capabilities in-process.
-- Console commands: `mcp:install`, `make:mcp-tool`, `mcp:list` and `mcp:serve`.
+- Console commands: `mcp:install`, `make:mcp-tool`, `mcp:list` and `mcp:serve`, registered automatically by `webrium/console` through `extra.webrium.commands`.
