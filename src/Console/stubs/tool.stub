@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{ namespace }};
+
+use Mcp\Server\Capability\Attribute\McpTool;
+
+final class {{ class }}
+{
+    /**
+     * Describe what the tool does. The model reads this text to decide when to call it.
+     *
+     * @param string $input Describe each parameter; the descriptions become the input schema
+     */
+    #[McpTool(name: '{{ tool }}')]
+    public function handle(string $input): string
+    {
+        return $input;
+    }
+}

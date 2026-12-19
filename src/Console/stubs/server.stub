@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+use Webrium\Mcp\McpServer;
+
+/*
+ * MCP server definition.
+ *
+ * Served over HTTP by McpRoute::register() in your routes, and over stdio
+ * by "php webrium mcp:serve". Tools in app/Mcp/Tools marked with #[McpTool]
+ * are discovered automatically; create one with "php webrium make:mcp-tool".
+ */
+$server = McpServer::create('{{ name }}', '1.0.0')
+    ->description('Tools for {{ name }}.')
+    ->discover(__DIR__, ['Tools'])
+    ->withSessions(dirname(__DIR__, 2) . '/storage/mcp/sessions');
+
+// Hostnames the HTTP endpoint is served under; localhost is always allowed.
+{{ hosts }}
+
+return $server;

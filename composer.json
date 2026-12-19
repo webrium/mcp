@@ -1,0 +1,51 @@
+{
+    "name": "webrium/mcp",
+    "description": "Model Context Protocol (MCP) server integration for the Webrium framework, built on the official PHP MCP SDK.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["webrium", "mcp", "model-context-protocol", "ai", "llm", "json-rpc"],
+    "authors": [
+        {
+            "name": "benjamin-khalife",
+            "email": "nvioir@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "mcp/sdk": "~0.10.0",
+        "nyholm/psr7": "^1.8",
+        "nyholm/psr7-server": "^1.1",
+        "symfony/finder": "^6.4 || ^7.0 || ^8.0",
+        "webrium/core": "^5.2"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5",
+        "symfony/console": "^6.4 || ^7.0 || ^8.0"
+    },
+    "suggest": {
+        "symfony/console": "Required for the mcp:serve, mcp:list and make:mcp-tool console commands (installed with webrium/console)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Webrium\\Mcp\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Webrium\\Mcp\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=512M"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
