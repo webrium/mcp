@@ -44,9 +44,18 @@ final class ConsoleCommandsTest extends TestCase
 
     public function testAllCommandsAreProvided(): void
     {
-        $names = array_map(static fn (Command $command): ?string => $command->getName(), Commands::all());
+        $names = array_map(static fn (Command $command): ?string => $command->getName(), Commands::commands());
 
         $this->assertSame(['mcp:install', 'make:mcp-tool', 'mcp:list', 'mcp:serve'], $names);
+    }
+
+    public function testComposerJsonAnnouncesTheCommandProvider(): void
+    {
+        $composer = json_decode((string) file_get_contents(dirname(__DIR__, 3) . '/composer.json'), true);
+        $announced = $composer['extra']['webrium']['commands'] ?? [];
+
+        $this->assertSame([Commands::class], $announced);
+        $this->assertTrue(method_exists($announced[0], 'commands'));
     }
 
     public function testInstallCreatesTheServerDefinition(): void

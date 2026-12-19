@@ -35,7 +35,7 @@ top of it:
 
 - PHP 8.2 or newer
 - `webrium/core` 5.2 or newer
-- `symfony/console`, for the console commands only. `webrium/console` already installs it.
+- `webrium/console`, for the console commands only (`composer require webrium/console`)
 
 ## Installation
 
@@ -50,6 +50,9 @@ composer require webrium/mcp
 ```bash
 php webrium mcp:install --name="My App" --host=example.com
 ```
+
+The tool classes must be autoloadable: with the default settings they live in the `App\Mcp\Tools`
+namespace, so `app/` needs to be mapped to `App\` in your Composer autoload.
 
 **2. Create a tool:**
 
@@ -327,10 +330,13 @@ php webrium mcp:serve
 
 ## Console commands
 
-Register the commands in your project's `webrium` script:
+The package announces its commands in `composer.json` (`extra.webrium.commands`), so they are
+available in `php webrium` right after `composer require`. This needs a `webrium/console` version
+with package command discovery. If `php webrium list` does not show the commands, update the
+`webrium` script in your project from `webrium/console`, or register them by hand:
 
 ```php
-foreach (\Webrium\Mcp\Console\Commands::all() as $command) {
+foreach (\Webrium\Mcp\Console\Commands::commands() as $command) {
     $application->add($command);
 }
 ```

@@ -24,7 +24,14 @@
         "symfony/console": "^6.4 || ^7.0 || ^8.0"
     },
     "suggest": {
-        "symfony/console": "Required for the mcp:serve, mcp:list and make:mcp-tool console commands (installed with webrium/console)."
+        "webrium/console": "Provides the php webrium command line that runs the mcp:* and make:mcp-tool commands (needs a version with package command discovery)."
+    },
+    "extra": {
+        "webrium": {
+            "commands": [
+                "Webrium\\Mcp\\Console\\Commands"
+            ]
+        }
     },
     "autoload": {
         "psr-4": {
