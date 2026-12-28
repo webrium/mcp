@@ -6,6 +6,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-28
+
 ### Added
 
 - `McpServer`: fluent configuration of an MCP server on top of the official PHP SDK (`mcp/sdk` 0.10), with attribute discovery, manual tools, resources, resource templates and prompts, and direct access to the SDK builder.
