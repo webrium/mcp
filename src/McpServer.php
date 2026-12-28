@@ -28,6 +28,7 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use Webrium\Mcp\Exception\ConfigurationException;
+use Webrium\Mcp\Handler\AllowedToolsHandler;
 use Webrium\Mcp\Http\ResponseEmitter;
 use Webrium\Mcp\Http\ServerRequestFactory;
 
@@ -78,6 +79,9 @@ final class McpServer
     private ?ProtectedResourceMetadata $resourceMetadata = null;
 
     private ?ScopePolicy $scopePolicy = null;
+
+    /** Page size of the filtered tool list, null when every tool is listed */
+    private ?int $allowedToolsPageSize = null;
 
     private bool $sessions = false;
 
@@ -419,6 +423,29 @@ final class McpServer
     }
 
     /**
+     * List only the tools the access token may call, according to the scope
+     * policy passed to {@see self::withAuthorization()}.
+     *
+     * Without this, every tool is listed and a call without the required scope
+     * is refused. Such calls are refused either way: this changes what a client
+     * sees, not what it may do.
+     *
+     * @param int $pageSize Tools per page; replaces the SDK's pagination limit for the tool list
+     */
+    public function hideForbiddenTools(int $pageSize = 50): self
+    {
+        $this->assertNotBuilt();
+
+        if ($pageSize < 1) {
+            throw new ConfigurationException('The page size must be at least one.');
+        }
+
+        $this->allowedToolsPageSize = $pageSize;
+
+        return $this;
+    }
+
+    /**
      * Allow requests whose Host header matches one of these hostnames
      * (without port). Localhost is always allowed. Use "*" to allow any host.
      *
@@ -548,6 +575,15 @@ final class McpServer
             websiteUrl: $this->websiteUrl,
             title: $this->title,
         );
+
+        if ($this->allowedToolsPageSize !== null) {
+            if ($this->scopePolicy === null) {
+                throw new ConfigurationException('hideForbiddenTools() needs a scope policy; pass one to withAuthorization().');
+            }
+
+            $handler = new AllowedToolsHandler($this->scopePolicy, $this->allowedToolsPageSize);
+            $this->builder->addRequestHandler($handler)->addLoader($handler)->setLazyLoading(false);
+        }
 
         return $this->server = $this->builder->build();
     }
