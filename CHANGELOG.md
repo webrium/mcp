@@ -15,6 +15,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - `ResponseEmitter`, which sends PSR-7 responses and streams Server-Sent Events without buffering.
 - File sessions with per-session locking via `withSessions()`, or any SDK session store.
 - Bearer-token authorization via `withAuthorization()`, with `JwtTokenValidator` (Webrium `Jwt`), `CallbackTokenValidator` (API keys) and SDK scope policies.
+- `McpServer::hideForbiddenTools()`: optionally list only the tools the access token may call, based on the scope policy.
 - stdio serving via `serveStdio()`.
 - `Inspector` to list and call capabilities in-process.
 - Console commands: `mcp:install`, `make:mcp-tool`, `mcp:list` and `mcp:serve`, registered automatically by `webrium/console` through `extra.webrium.commands`.
