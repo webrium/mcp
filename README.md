@@ -289,6 +289,29 @@ $server->withAuthorization($validator, 'https://example.com/mcp', scopePolicy: n
 ));
 ```
 
+### Hiding tools a token may not call
+
+By default, `tools/list` shows every tool to every valid token, and a call without the required scope is
+refused. The assistant can then tell the user that a tool exists but the token does not allow it. To show
+each token only the tools it may call, add `hideForbiddenTools()`:
+
+```php
+$server
+    ->withAuthorization($validator, 'https://example.com/mcp', scopePolicy: $policy)
+    ->hideForbiddenTools();
+```
+
+- The list follows the same scope policy that guards the calls, including implied scopes. The policy is
+  required.
+- A tool without a scope in the policy can be called by every valid token, so it is always listed.
+- Only the list changes. Calls are checked with or without this option, and a caller who guesses the name of
+  a hidden tool still gets `403 insufficient_scope`, which shows that the tool exists.
+- Resources and prompts are not filtered.
+- The filtered list has its own page size, 50 by default: `hideForbiddenTools(pageSize: 100)`.
+- If you set a `CachePolicy` on the SDK builder, keep `tools/list` private, because the answer now depends on
+  the token.
+- stdio and the `Inspector` have no token and list every tool.
+
 ### External OAuth authorization servers
 
 If the tokens come from an OAuth or OpenID Connect provider, use the SDK's validator. It fetches the
